@@ -6,43 +6,40 @@ const descargarDocumento = document.getElementById("descargarDocumento");
 const verGithub = document.getElementById("verGithub");
 const cerrarModal = document.getElementById("cerrarModal");
 
-// Aquí defines manualmente el enlace de GitHub por semana
+// Enlaces GitHub actualizados con espacios codificados (%20)
 const enlacesGithub = {
-  1: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana01",
-  2: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana02",
-  3: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana03",
-  4: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana04",
-  5: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana05",
-  6: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana06",
-  7: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana07",
-  8: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana08",
-  9: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana09",
-  10: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana10",
-  11: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana11",
-  12: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana12",
-  13: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana13",
-  14: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana14",
-  15: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana15",
-  16: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/semana16"
+  1: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%201",
+  2: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%202",
+  3: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%203",
+  4: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%204",
+  5: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%205",
+  6: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%206",
+  7: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%207",
+  8: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%208",
+  9: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%209",
+  10: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%2010",
+  11: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%2011",
+  12: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%2012",
+  13: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%2013",
+  14: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%2014",
+  15: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%2015",
+  16: "https://github.com/DEYVID4562/Pagina2-Deyvid/tree/main/Blog-Deyvid/Documento/semana%2016"
 };
-
 
 botones.forEach(boton => {
   boton.addEventListener("click", () => {
     const semana = boton.dataset.semana;
     const rutaPDF = `../Documento/semana ${semana}/semana${semana}.pdf`;
 
-
     tituloModal.textContent = `Semana ${semana}`;
     verDocumento.href = rutaPDF;
     descargarDocumento.href = rutaPDF;
 
-    // Mostrar enlace de GitHub si está definido, si no, desactiva el botón
     if (enlacesGithub[semana]) {
       verGithub.style.display = "inline-block";
       verGithub.href = enlacesGithub[semana];
     } else {
-      verGithub.style.display = "none"; // Oculta el botón si no hay enlace
+      verGithub.style.display = "none";
     }
 
     modal.style.display = "flex";
